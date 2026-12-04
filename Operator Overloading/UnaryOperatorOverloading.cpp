@@ -26,7 +26,7 @@ class Complex{
 
         //operator overloading ++
         void operator++(){
-            ++real;
+            real++;
             imag++;
         }
 
@@ -42,7 +42,12 @@ int main(){
     Complex c1;
 
     c1.input();
-    ++c1;
+    ++c1;//This calls the prefix overloaded operator.
+    /*Case 2: Postfix
+      c1++;
+
+      Compiler internally calls
+      c1.operator++(0); a extra int */
 
     c1.display();
 
