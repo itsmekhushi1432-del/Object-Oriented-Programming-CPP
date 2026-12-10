@@ -1,0 +1,33 @@
+/* Returning old and new values in Prefix and Postfix
+
+if we write:
+Number c2 = c1++;
+We need to return an object
+
+1. Prefix (++c1)
+Prefix increments first and returns the updated object.
+Number& operator++()
+{
+    ++num;
+    return *this;
+}
+
+
+Here:
+- ++num increments the calling object's value.
+- *this refers to the current object.
+- Number& returns that object by reference.
+2. Postfix (c1++)
+Postfix returns the old value first, then increments the original object.
+Number operator++(int)
+{
+    Number temp = *this;
+    num++;
+    return temp;
+}
+
+
+Here:
+- temp saves a copy of the original object.
+- num++ increments the original object.
+- return temp returns the old value.*/
